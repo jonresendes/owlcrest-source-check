@@ -232,10 +232,8 @@
       return;
     }
     if (!CFG.reader) { failed({ code: 'NO_READER', message: 'This site cannot read links by itself yet. Open the page, copy the article text, and paste it in the box below the link.' }); return; }
-    fetch(CFG.reader, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input) })
-      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }, function () { return { ok: false, j: { error: { code: 'SERVER', message: 'The page reader did not answer properly.' } } }; }); })
-      .then(function (o) { if (!o.ok || o.j.error) failed(o.j.error); else done(o.j); })
-      .catch(function () { failed({ code: 'NETWORK', message: 'The page reader could not be reached. Check your internet connection.' }); });
+    // the reader fetches the pages; the analysis runs on this device
+    window.SourceCheckEngine.analyseLink(input, CFG.reader).then(done, function (e) { failed(e && e.code ? e : { code: 'SERVER', message: 'The page could not be analysed.' }); });
   }
 
   // ---------- events ----------

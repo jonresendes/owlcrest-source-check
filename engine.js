@@ -804,7 +804,7 @@ var SourceCheckEngine = (() => {
       var { extract } = require_extract();
       var { FetchError } = require_fetcher();
       var { evaluate } = require_craap();
-      var VERSION = "1.1.0";
+      var VERSION = "1.2.0";
       var fail = (code, message) => {
         throw new FetchError(code, message);
       };
@@ -904,7 +904,42 @@ var SourceCheckEngine = (() => {
   var require_engine_browser = __commonJS({
     "lib/engine-browser.js"(exports, module) {
       var { analyse } = require_analyse();
-      module.exports = { analysePasted: (input) => analyse(input, null) };
+      var { FetchError } = require_fetcher();
+      function remoteFetcher(readerUrl) {
+        async function call(body) {
+          let res, j;
+          try {
+            res = await fetch(readerUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+          } catch (e) {
+            throw new FetchError("NETWORK", "The page reader could not be reached. Check your internet connection. On a school network, the reader\u2019s address may be blocked.");
+          }
+          try {
+            j = await res.json();
+          } catch (e) {
+            throw new FetchError("SERVER", "The page reader did not answer properly.");
+          }
+          if (!res.ok || j.error) throw new FetchError(j.error && j.error.code || "SERVER", j.error && j.error.message || "The page reader did not answer properly.");
+          return j;
+        }
+        return {
+          async get(url, opts = {}) {
+            const j = await call({ op: "get", url, timeout: opts.timeout, max: opts.max });
+            return { status: j.status, url: j.url, type: j.type, body: j.body, headers: { get: (k) => String(k).toLowerCase() === "last-modified" ? j.lastModified || null : null } };
+          },
+          async robotsAllows(url) {
+            return (await call({ op: "robots", url })).allowed !== false;
+          },
+          async checkLinks(urls) {
+            if (!urls.length) return [];
+            try {
+              return (await call({ op: "links", urls })).results;
+            } catch (e) {
+              return urls.map((href) => ({ href, state: "unknown", status: 0 }));
+            }
+          }
+        };
+      }
+      module.exports = { analysePasted: (input) => analyse(input, null), analyseLink: (input, readerUrl) => analyse(input, remoteFetcher(readerUrl)), remoteFetcher };
     }
   });
   return require_engine_browser();
