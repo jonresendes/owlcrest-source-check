@@ -1,0 +1,17 @@
+{
+  "name": "Source Check — OwlCrest Academy",
+  "short_name": "Source Check",
+  "description": "Evaluate research sources with the CRAAP method and build MLA, APA and Chicago citations.",
+  "start_url": "./index.html?app=source-check",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f3e8",
+  "theme_color": "#14233f",
+  "id": "owlcrest-source-check",
+  "lang": "en-CA",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
