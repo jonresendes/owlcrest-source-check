@@ -1,0 +1,9 @@
+OwlCrest Source Check, version 1.1 (2026-11-28)
+(c) 2026 Jon Resendes. All rights reserved.
+
+site/     Upload everything in here to the root of a new GitHub repository, then turn on Pages.
+          Steps are in site/README.md.
+reader/   worker.js: the page reader for Cloudflare Workers. Needed only for reading links;
+          without it the app works in paste mode. Steps are in site/README.md.
+source/   The code the two generated files are built from, and the tests.
+          npm install, then: npm test / npm run build / npm start (local test server).
