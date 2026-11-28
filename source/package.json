@@ -1,8 +1,0 @@
-{
-  "name": "owlcrest-source-check-source",
-  "version": "1.1.0",
-  "private": true,
-  "license": "UNLICENSED",
-  "scripts": { "build": "node build.js", "start": "node server.js", "test": "node test/run.js && node test/cite.js && node test/worker.js" },
-  "devDependencies": { "esbuild": "^0.25.0" }
-}
