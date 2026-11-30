@@ -1,6 +1,14 @@
 # OwlCrest Source Check
 
-© 2026 Jon Resendes. All rights reserved. See `LICENCE`.
+© 2026 Jon Resendes. All rights reserved, except the CRAAP material below. See `LICENCE`.
+
+**CRAAP material.** The CRAAP questions and category descriptions are adapted from
+["Evaluating Information – Applying the CRAAP Test"](https://library.csuchico.edu/sites/default/files/craap-test.pdf)
+by Sarah Blakeslee, Meriam Library, California State University, Chico, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: lightly edited for Grade 9 to 12
+students and turned into automated checks. This app is not made or endorsed by CSU Chico.
+The credit appears in the app's footer, Guide and every source report. Keep it there if you
+change the app; the licence requires it.
 
 A CRAAP method source evaluator for Grade 9 to 12 students. It flags every question on the CRAAP
 handout (Strong, Adequate, Weak, Missing, or Your call), shows the evidence, asks the student to
@@ -27,11 +35,15 @@ Workers (free plan: 100,000 requests a day at the time of writing; check Cloudfl
 3. Edit code → delete what is there → paste the whole of `reader/worker.js` → Deploy.
 4. Copy the worker's address (it looks like `https://source-check-reader.<your-name>.workers.dev`).
 5. In this folder open `config.js`, put that address in `reader: '…'`, upload `config.js` to GitHub,
-   and raise the version in `sw.js` (`source-check-v2` → `v3`).
+   and raise the version in `sw.js`. (This package already has Jon's reader address filled in.)
 
 The reader only answers `https://jonresendes.github.io` (and localhost for testing). If the app
 moves to another address, add it to `ALLOWED_ORIGINS` at the top of the reader code, or add a
 Worker variable named `ALLOWED_ORIGINS`.
+
+The reader only fetches pages and hands the text back; the CRAAP analysis runs in the student's
+browser. (Version 1.1 analysed on Cloudflare and went over the free plan's processing limit.)
+The app and `worker.js` must come from the same package.
 
 The reader was tested here by calling the built file directly. It has not been deployed to
 Cloudflare or run against live websites, so check a few real sources after step 5.
@@ -60,8 +72,8 @@ It is a separate site with its own storage; no Summitide account is used.
 ## Privacy
 
 Sources, notes, the student's name and class stay in the browser on that device (local storage).
-With link reading on, the link and research question go to the reader, which reads the page and
-stores nothing; the student's name is never sent. Clearing browser data erases the student's work,
+With link reading on, only the links to fetch go to the reader, which stores nothing; the research
+question, notes and the student's name are never sent. Clearing browser data erases the student's work,
 so reports should be printed or saved as PDF. This is a new tool holding student work on a device,
 and a new third party (Cloudflare) if link reading is on: add both to the data inventory.
 

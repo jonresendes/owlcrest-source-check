@@ -1,10 +1,30 @@
 OwlCrest Source Check
-© 2026 Jon Resendes. All rights reserved.
+© 2026 Jon Resendes. All rights reserved, except as set out under "CRAAP material" below.
 
-This software, including its source code, design, wording and the method it uses to evaluate
-sources, is proprietary. No licence is granted. You may not copy, modify, distribute, sell,
-sublicense or host it, in whole or in part, without the written permission of the copyright owner.
+This software, including its source code, design, automated checks, flags, feedback wording and
+citation builder, is proprietary. No licence is granted. You may not copy, modify, distribute,
+sell, sublicense or host it, in whole or in part, without the written permission of the
+copyright owner.
 
 The OwlCrest Academy crest and name belong to the copyright owner and may not be reused.
 
 Being able to view this code on a public website or repository does not give you permission to use it.
+
+CRAAP material
+--------------
+The CRAAP category names, their short descriptions and the CRAAP questions (shown in the Guide
+and in each source report, and stored in source/lib/craap.js and site/engine.js) are adapted from
+"Evaluating Information – Applying the CRAAP Test" by Sarah Blakeslee, Meriam Library,
+California State University, Chico:
+  https://library.csuchico.edu/sites/default/files/craap-test.pdf
+That material is licensed under the Creative Commons Attribution 4.0 International Licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+It is not claimed by the copyright owner of this app and the all-rights-reserved notice above
+does not apply to it. You may reuse it under the terms of CC BY 4.0.
+
+Changes made: the questions were lightly edited for Grade 9 to 12 students (Canadian spelling,
+small wording changes) and each one was turned into an automated check with flags, evidence and
+next steps.
+
+This app is not made, sponsored or endorsed by California State University, Chico, Meriam
+Library or Sarah Blakeslee.

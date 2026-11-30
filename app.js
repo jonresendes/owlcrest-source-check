@@ -157,7 +157,8 @@
       '</div><label for="reason">Because… <span class="hint">Explain using evidence from this report. This becomes your annotation in the bibliography.</span></label><textarea class="no-print" id="reason" placeholder="e.g. The author is a freshwater scientist, the article links to its studies, and I confirmed the 22 million pounds figure on a government site.">' + esc(src.decision.reason) + '</textarea><p class="print-only" id="reasonPrint">' + (esc(src.decision.reason) || '<i>(no reason given)</i>') + '</p></div>';
 
     html += '<div class="row no-print"><button class="btn gold grow" data-act="print" type="button">Print or save as PDF</button>' + (EMBED ? '<button class="btn grow" data-act="send" type="button">Send to Summitide</button>' : '') + '</div>' +
-      '<div class="row no-print" style="margin-top:10px"><button class="btn ghost small" data-act="expand" type="button">Open all sections</button><button class="btn ghost small" data-act="recheck" type="button">Check again</button><button class="btn danger small" data-act="delete-source" type="button">Delete</button></div>';
+      '<div class="row no-print" style="margin-top:10px"><button class="btn ghost small" data-act="expand" type="button">Open all sections</button><button class="btn ghost small" data-act="recheck" type="button">Check again</button><button class="btn danger small" data-act="delete-source" type="button">Delete</button></div>' +
+      '<p class="hint credit">' + CRAAP_CREDIT + ' ' + CRAAP_CHANGES + '</p>';
     return html;
   }
 
@@ -179,6 +180,12 @@
     return html;
   }
 
+  // CRAAP wording credit (CC BY 4.0 requires it). Keep this wherever the questions appear.
+  var CC_URL = 'https://creativecommons.org/licenses/by/4.0/';
+  var CRAAP_URL = 'https://library.csuchico.edu/sites/default/files/craap-test.pdf';
+  var CRAAP_CREDIT = 'CRAAP questions adapted from <a href="' + CRAAP_URL + '" target="_blank" rel="noopener">“Evaluating Information – Applying the CRAAP Test”</a> by Sarah Blakeslee, Meriam Library, California State University, Chico, licensed under <a href="' + CC_URL + '" target="_blank" rel="noopener">CC BY 4.0</a>.';
+  var CRAAP_CHANGES = 'Changes: lightly edited for Grade 9 to 12 students (Canadian spelling, small wording changes), and each question turned into an automated check with flags, evidence and next steps. This app is not made or endorsed by California State University, Chico or Meriam Library.';
+
   function viewGuide() {
     var G = [
       ['Currency', 'The timeline of the information', ['When was the information published or posted?', 'Has the information been revised or updated?', 'Does the topic require current information, or will older sources work as well?', 'Are the links functional?']],
@@ -188,6 +195,7 @@
       ['Purpose', 'The reason the information exists', ['What is the purpose of the information? Is it to inform, teach, sell, persuade, or entertain?', 'Do the authors or sponsors make their intentions or purpose clear?', 'Is the information fact, opinion, or propaganda?']],
     ];
     return '<h1>The CRAAP method</h1><p class="lead">Five things to ask about any source before you use it in your research.</p><div class="card guide">' + G.map(function (g) { return '<h3><span style="color:var(--gold-dark)">' + g[0].charAt(0) + '</span>' + g[0].slice(1) + '</h3><p class="hint" style="margin:0 0 4px"><i>' + g[1] + '</i></p><ul>' + g[2].map(function (q) { return '<li>' + q + '</li>'; }).join('') + '</ul>'; }).join('') + '</div>' +
+      '<div class="card"><h2>Where the CRAAP test comes from</h2><p style="font-size:.92rem">The CRAAP test was created by librarian Sarah Blakeslee at Meriam Library, California State University, Chico. ' + CRAAP_CREDIT + '</p><p class="hint" style="margin:0">' + CRAAP_CHANGES + '</p></div>' +
       '<div class="card"><h2>What this app can and cannot do</h2><ul style="padding-left:1.2em;margin:0"><li><b>It can</b> find dates, authors, contact details, links, sources and warning signs in the wording, and show you where it found them.</li><li><b>It cannot</b> tell whether a claim is true, whether an author is really an expert, or whether the source answers your question. Those are yours.</li><li><b>A checklist can be fooled.</b> A misleading site can look professional and pass most checks. That is why the app sends you outside the site to see what others say.</li></ul></div>';
   }
 
@@ -324,6 +332,7 @@
   // ---------- start-up ----------
   if (EMBED) document.body.classList.add('embed');
   document.getElementById('copyright').textContent = '© 2026 ' + (CFG.owner || 'Jon Resendes') + '. All rights reserved.';
+  var cr = document.getElementById('craapCredit'); if (cr) cr.innerHTML = CRAAP_CREDIT;
   if (params.get('project')) { var want = params.get('project').slice(0, 60), ex = state.projects.find(function (p) { return p.name === want; }); if (!ex) { ex = { id: uid(), name: want, question: '', need: 'medium', style: 'mla', sources: [] }; state.projects.unshift(ex); } state.current = ex.id; }
   if (params.get('question')) project().question = params.get('question').slice(0, 500);
   if (params.get('student')) state.profile.name = params.get('student').slice(0, 80);

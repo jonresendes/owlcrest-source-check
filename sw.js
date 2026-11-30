@@ -1,6 +1,6 @@
 /* OwlCrest Source Check — service worker (offline copy). (c) 2026 Jon Resendes. All rights reserved.
    BUMP THE VERSION every time you upload changed files, as with Summitide. */
-const VERSION = 'source-check-v4';
+const VERSION = 'source-check-v5';
 const FILES = ['./', './index.html', './styles.css', './config.js', './cite.js', './engine.js', './app.js', './manifest.json', './crest.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
